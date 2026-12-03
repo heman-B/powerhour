@@ -1,0 +1,541 @@
+/* The hour's call screens: call (ringing, talking), its prep script, gap, pause bar, inbound. */
+
+.call-prepped {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 56px;
+  align-items: start;
+}
+
+.chips {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 0 28px;
+}
+
+.chip-live {
+  border-color: rgba(201, 242, 107, 0.35);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.chip-ringing {
+  color: var(--text);
+}
+
+/* preview: the card is up, the dial has not started; the founder reads, then it dials or Enter dials sooner */
+.dial-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 28px;
+  padding: 8px 16px;
+  border: 1px solid rgba(201, 242, 107, 0.35);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 500 17px/1.3 var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.chip-ringing .live-dot {
+  background: var(--text-2);
+  animation-name: ring;
+}
+
+.chip-muted {
+  border-color: rgba(242, 193, 78, 0.35);
+  color: var(--warn);
+}
+
+/* their side is being recorded: red, the universal "rec" colour, on the chip and on the A key that started it */
+.chip-rec {
+  border-color: rgba(242, 114, 107, 0.4);
+  background: rgba(242, 114, 107, 0.1);
+  color: var(--bad);
+}
+
+.chip-rec .live-dot {
+  background: var(--bad);
+}
+
+.key.key-rec {
+  border-color: rgba(242, 114, 107, 0.5);
+  background: rgba(242, 114, 107, 0.12);
+}
+
+.key.key-rec kbd {
+  background: var(--bad);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+
+/* switched on and staying on until pressed again: mute, pause after this call */
+.key.key-warn {
+  border-color: rgba(242, 193, 78, 0.5);
+  background: rgba(242, 193, 78, 0.12);
+}
+
+.key.key-warn kbd {
+  background: var(--warn);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+
+/* Powerhour took the key: one short glow over it */
+.dock .key {
+  position: relative;
+  overflow: hidden;
+}
+
+.key-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  animation: key-flash 500ms var(--ease) forwards;
+}
+
+@keyframes key-flash {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.keypad-sent {
+  margin: 14px 0 0;
+  color: var(--text-3);
+  font: 400 13px/1 var(--font-label);
+  letter-spacing: 0.04em;
+}
+
+.keypad-sent span {
+  margin-left: 8px;
+  color: var(--text);
+  font: 600 16px/1 var(--font-text);
+  letter-spacing: 0.12em;
+}
+
+/* the person: a two-tone hero line, then facts and the reason */
+.card-who {
+  margin: 0;
+  font: 600 56px/1.04 var(--font-display);
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+  animation: enter-hero 900ms var(--ease-out) backwards;
+}
+
+.call-prepped .card-who {
+  font-size: 46px;
+}
+
+.card-fact {
+  margin: 24px 0 0;
+  font-size: 18px;
+  color: var(--text-2);
+}
+
+/* the firm in a glance: short bullets, the record's size/industry/place first and brightest */
+.card-facts {
+  display: grid;
+  gap: 10px;
+  max-width: 48ch;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-facts li {
+  position: relative;
+  padding-left: 22px;
+  font: 400 19px/1.35 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--text-2);
+  animation: enter 600ms var(--ease-out) backwards;
+}
+
+.card-facts li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+.card-facts li:first-child {
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-facts li:nth-child(2) { animation-delay: 80ms; }
+.card-facts li:nth-child(3) { animation-delay: 160ms; }
+.card-facts li:nth-child(4) { animation-delay: 240ms; }
+
+.card-reason {
+  margin: 20px 0 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--line-strong);
+  max-width: 40ch;
+  font: 400 24px/1.35 var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.card-number {
+  display: flex;
+  gap: 16px;
+  margin: 24px 0 0;
+  font: 400 14px/1 var(--font-label);
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-proof {
+  color: var(--text-3);
+}
+
+/* whom to ask reception for: the first name is the one said, the rest are who to try when they are out */
+.ask-for {
+  max-width: 560px;
+}
+
+.ask-for ol {
+  counter-reset: ask;
+}
+
+.ask-for .ask-for-person {
+  counter-increment: ask;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: baseline;
+}
+
+.ask-for-person::before {
+  content: counter(ask);
+  font: 400 13px/1 var(--font-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--tone-2);
+}
+
+.ask-for-person:first-child::before {
+  color: var(--accent);
+}
+
+.ask-for-name {
+  font: 500 20px/1.25 var(--font-display);
+  letter-spacing: -0.012em;
+}
+
+.ask-for-person:first-child .ask-for-name {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.ask-for-role {
+  grid-column: 2;
+  margin-top: 4px;
+  font: 400 15px/1.3 var(--font-label);
+  color: var(--text-2);
+}
+
+/* the action keys float in one dock */
+.dock {
+  display: grid;
+  gap: 14px;
+  margin-top: 36px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--surface);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.key-digit {
+  min-height: 36px;
+  padding: 0;
+  background: transparent;
+  font: 400 14px/1 var(--font-label);
+  color: var(--text-2);
+}
+
+/* history: hairline rows */
+.history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history li {
+  display: grid;
+  grid-template-columns: 104px 130px 1fr;
+  gap: 4px 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.history-date {
+  font: 400 14px/1.6 var(--font-label);
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.history-result {
+  font-weight: 600;
+}
+
+.history-summary {
+  color: var(--text-2);
+}
+
+.history-gatekeeper {
+  grid-column: 3;
+  color: var(--text-3);
+  font-size: 15px;
+}
+
+/* the prep script: the one surface that floats beside the call */
+.prep {
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  padding: 28px 28px 56px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: linear-gradient(180deg, var(--surface) 0%, rgba(14, 15, 17, 0.6) 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+  animation: enter 700ms var(--ease-out) 200ms backwards;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) transparent;
+}
+
+.prep-block + .prep-block {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.prep-label {
+  margin: 0 0 10px;
+  font: 400 13px/1 var(--font-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.prep-words {
+  margin: 0;
+  font: 400 21px/1.38 var(--font-display);
+  letter-spacing: -0.012em;
+  color: var(--text);
+}
+
+.prep-reason {
+  color: var(--text);
+}
+
+.prep-tip,
+.prep-step,
+.prep-date {
+  display: block;
+  margin-top: 8px;
+  font: 400 15px/1.45 var(--font-label);
+  color: var(--text-3);
+}
+
+.prep-nomark {
+  display: inline-block;
+  margin: 0 0 20px;
+  padding: 4px 10px;
+  border: 1px solid rgba(242, 193, 78, 0.3);
+  border-radius: 999px;
+  font: 400 13px/1 var(--font-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--warn);
+}
+
+.prep-date {
+  margin-top: 28px;
+}
+
+.prep-track,
+.prep-objections {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prep-track {
+  counter-reset: step;
+}
+
+.prep-track li {
+  position: relative;
+  padding-left: 30px;
+  counter-increment: step;
+}
+
+.prep-track li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font: 400 14px/1.6 var(--font-label);
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.prep-track li + li,
+.prep-objections li + li {
+  margin-top: 16px;
+}
+
+.prep-track .prep-step {
+  margin: 0 0 3px;
+  font: 400 14px/1.6 var(--font-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.prep-track .prep-words,
+.prep-objections .prep-words {
+  font-size: 17px;
+}
+
+/* mid-call the opener is already said: it shrinks to the track's size so track and objections lead */
+.prep-talking .prep-words {
+  font-size: 17px;
+}
+
+.prep-talking .prep-block + .prep-block {
+  margin-top: 22px;
+  padding-top: 18px;
+}
+
+/* reception's likely questions hang under the gatekeeper line they follow */
+.prep-reception {
+  margin-top: 18px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line-strong);
+}
+
+.prep-they {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--text-3);
+}
+
+.prep-they::before {
+  content: "„";
+}
+
+.prep-they::after {
+  content: "“";
+}
+
+/* gap: the note countdown is the one big number */
+.gap {
+  display: grid;
+  justify-items: center;
+  padding-top: 72px;
+  text-align: center;
+}
+
+.gap > * {
+  animation: enter 600ms var(--ease-out) backwards;
+}
+
+.gap-count {
+  margin: 28px 0 40px;
+  font: 600 200px/0.9 var(--font-display);
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter {
+  width: 420px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  transition: width 80ms linear;
+}
+
+.gap-who {
+  margin: 32px 0 0;
+  font: 400 18px/1.4 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* inbound: nothing is pressed here; the one instruction sits where the dock would */
+.inbound-answer {
+  display: flex;
+  width: fit-content;
+  gap: 14px;
+  align-items: center;
+  margin: 36px 0 0;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--surface);
+  font: 600 20px/1 var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.gap-pause {
+  margin-top: 48px;
+}
+
+/* pause reason, opened by P on any call screen */
+.pause-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 56px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  animation: appear 300ms var(--ease-out);
+}
+
+.pause-bar input {
+  flex: 1;
+  max-width: 560px;
+}
+
+.pause-refused {
+  color: var(--bad);
+}

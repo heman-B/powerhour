@@ -1,0 +1,82 @@
+name: Bug report
+description: Something in Powerhour does not work as described.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Redact phone numbers, names, email addresses and any recording or transcript text** before you paste anything. For a security problem, do not open an issue: see SECURITY.md.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start a session with ...
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it go wrong?
+      options:
+        - Start checks / phone / SIM
+        - Dialing or who is next
+        - Recording or transcript
+        - AI review, card, briefing or role-play
+        - Cal.com meetings
+        - Import or ICPs
+        - Report
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Powerhour version or commit
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js version
+      description: Output of `node -v`.
+      placeholder: v24.12.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone model and Android version
+      placeholder: Pixel 8, Android 16
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log output
+      description: Relevant lines from the terminal or `data/server.log`, redacted.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I removed phone numbers, names and recording content from everything I pasted.
+          required: true
+        - label: I searched existing issues.
+          required: true

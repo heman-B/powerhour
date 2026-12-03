@@ -1,0 +1,228 @@
+/* The review: hour stats, then one card per conversation; the current card is the one floating surface. */
+
+.review h1 {
+  padding-top: 40px;
+  font-size: 60px;
+  letter-spacing: -0.035em;
+}
+
+.review-stats {
+  margin-top: 28px;
+}
+
+.review-headline {
+  margin: 0;
+  font: 400 24px/1.35 var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--text-2);
+}
+
+.review-stats .stat-row {
+  margin: 28px 0 0;
+}
+
+.review-list {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--text-3);
+}
+
+.review-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.review-keys {
+  margin: 40px 0 16px;
+  font: 400 13px/1 var(--font-label);
+  letter-spacing: 0.04em;
+}
+
+/* cards: flat on the page, the current one lifts onto a surface */
+.review-card {
+  margin: 0 0 12px;
+  padding: 32px 36px;
+  border: 1px solid transparent;
+  border-top-color: var(--line);
+  border-radius: var(--r-l);
+  opacity: 0.7;
+  cursor: pointer;
+  transition:
+    opacity 300ms var(--ease-out),
+    background 300ms var(--ease-out),
+    border-color 300ms var(--ease-out);
+}
+
+.review-card:hover {
+  opacity: 0.8;
+}
+
+.review-card-current,
+.review-card-current:hover {
+  border-color: var(--line);
+  background: var(--surface);
+  opacity: 1;
+  cursor: default;
+}
+
+.review-who {
+  margin: 0;
+  font: 600 34px/1.1 var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.review-meta {
+  margin: 10px 0 0;
+  font: 400 13px/1 var(--font-label);
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.review-processing {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin: 20px 0 0;
+  font: 400 13px/1 var(--font-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.review-processing::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-3);
+  animation: ring 1s var(--ease) infinite;
+}
+
+/* the decision: what the AI set, its status, its reason */
+.review-decision {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 24px 0 0;
+}
+
+.review-decision p {
+  margin: 0;
+}
+
+.chip-decision {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.review-status-approved {
+  border-color: rgba(111, 211, 154, 0.35);
+  color: var(--ok);
+}
+
+.review-status-changed {
+  border-color: rgba(242, 193, 78, 0.35);
+  color: var(--warn);
+}
+
+.review-decision .review-reason {
+  flex-basis: 100%;
+  margin-top: 8px;
+  padding-right: 15%;
+  font: 400 22px/1.4 var(--font-display);
+  letter-spacing: -0.012em;
+  color: var(--text);
+}
+
+.review-decision .muted {
+  flex-basis: 100%;
+  font-size: 15px;
+}
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+  margin: 24px 0 0;
+}
+
+/* the change form: one row of fields on a raised panel */
+.review-change {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: end;
+  margin: 16px 0 0;
+  padding: 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-l);
+  background: var(--surface-2);
+  animation: appear 300ms var(--ease-out);
+}
+
+.review-change .field:last-of-type {
+  flex: 1;
+  min-width: 240px;
+}
+
+.review-change .review-actions {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* what the AI read from the call: two columns of labelled sections */
+.review-ai {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 48px;
+}
+
+.review-ai .block li {
+  color: var(--text-2);
+}
+
+.review-meeting input[type="email"] {
+  width: 320px;
+}
+
+.review-meeting .field,
+.review-meeting .review-actions {
+  margin-top: 14px;
+}
+
+.review-draft {
+  margin: 0 0 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--bg);
+  font: 400 15px/1.55 var(--font-text);
+  color: var(--text-2);
+  white-space: pre-wrap;
+}
+
+.review-transcript {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  column-gap: 48px;
+}
+
+.review-transcript .lines {
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+.review-transcript .link {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.review-replay {
+  margin-top: 28px;
+}

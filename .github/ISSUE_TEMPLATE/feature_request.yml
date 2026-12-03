@@ -1,0 +1,45 @@
+name: Feature request
+description: Suggest an improvement to Powerhour.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Powerhour stays small on purpose: one user, one laptop, one country, one provider each. The best requests describe a problem in the calling hour, not a setting.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you having?
+      description: What were you doing in the hour, and what got in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like instead?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What did you try or consider?
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the session?
+      options:
+        - Before the hour (checks, briefing, practice)
+        - The hour (picking, dialing, the call screen)
+        - After the hour (review, replay, report)
+        - Meetings
+        - Setup and configuration
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: Contribution
+      options:
+        - label: I would be willing to send a pull request.

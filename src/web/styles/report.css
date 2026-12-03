@@ -1,0 +1,267 @@
+/* The report (week, month or year): total as a stat row, groups as hairline tables, the opener under test as selectable rows. */
+
+.report-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 40px;
+}
+
+.report-head h1 {
+  font-size: 60px;
+  letter-spacing: -0.035em;
+}
+
+/* Week · Month · Year: sits by Back, so the title keeps its edge */
+.periods {
+  display: flex;
+  gap: 4px;
+  margin: 0 40px 0 auto;
+}
+
+.period {
+  padding: 8px 12px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font: 400 13px/1 var(--font-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 150ms var(--ease),
+    border-color 150ms var(--ease);
+}
+
+.period:hover {
+  color: var(--text);
+}
+
+.period-current,
+.period-current:hover {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+
+.report-range {
+  margin: 16px 0 0;
+}
+
+.report .stat-num {
+  font-size: 48px;
+}
+
+/* opener under test: one row each; the running test carries the accent */
+.openers {
+  display: grid;
+  max-width: 720px;
+}
+
+.opener {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font: 400 16px/1.4 var(--font-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 150ms var(--ease),
+    color 150ms var(--ease);
+}
+
+.opener:hover {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+}
+
+.opener-current,
+.opener-current:hover {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.opener-tag {
+  flex: none;
+  font: 400 13px/1 var(--font-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.openers-stop {
+  margin-top: 14px;
+}
+
+/* the group tables: numbers right-aligned, shares small beside them */
+.report-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-table thead th:first-child {
+  width: 22%;
+}
+
+.report-table thead th:nth-child(5) {
+  width: 13%;
+}
+
+.report-table th,
+.report-table td {
+  padding: 12px 0 12px 20px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.report-table thead th {
+  padding-top: 0;
+  font: 400 13px/1 var(--font-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.report-table tbody th {
+  padding-left: 0;
+  text-align: left;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.report-table td {
+  font: 400 15px/1 var(--font-label);
+  color: var(--text-2);
+}
+
+.report-table tbody tr {
+  transition: background 150ms var(--ease);
+}
+
+.report-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.report-table .share {
+  font-size: 13px;
+}
+
+.report-none {
+  color: var(--text-3);
+}
+
+/* Where it works: the rank leads the row in the accent; a row too small to rank reads lighter, never greyer (all text stays white). */
+.report-rank {
+  display: inline-block;
+  min-width: 28px;
+  font: 600 15px/1 var(--font-label);
+  color: var(--accent);
+}
+
+.report-table tbody th.report-few {
+  font-weight: 400;
+}
+
+.where-head {
+  margin-bottom: 0;
+}
+
+/* Weak spots: the tip column takes the room, the four weeks and the total share the rest. */
+.report-weak thead th:first-child {
+  width: 46%;
+}
+
+.report-weak thead th:nth-child(5) {
+  width: auto;
+}
+
+.report-weak tbody th {
+  padding-right: 24px;
+}
+
+.weak-tip {
+  display: block;
+  font: 600 16px/1.3 var(--font-text);
+}
+
+.weak-tip-rest {
+  display: block;
+  margin-top: 4px;
+  font: 400 14px/1.4 var(--font-text);
+}
+
+.report-weak td {
+  font-size: 17px;
+}
+
+.report-weak .weak-zero {
+  opacity: 0.35;
+}
+
+.report-weak .weak-total {
+  font-weight: 600;
+}
+
+/* the (no tip) lines themselves: what the knowledge folder still lacks */
+.weak-gaps {
+  max-width: 720px;
+}
+
+/* Under the table's total row: air so it reads as its own list, not a last table row. */
+.block .block.weak-gaps {
+  margin-top: 48px;
+}
+
+.weak-gaps-note {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.weak-gaps li {
+  font: 400 16px/1.45 var(--font-text);
+}
+
+.weak-sources th,
+.weak-sources td {
+  border-bottom: 0;
+  font: 400 13px/1 var(--font-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.report-weak .weak-sources td {
+  font-size: 13px;
+}
+
+.report-write {
+  width: 300px;
+}
+
+.report-write .key {
+  min-height: 32px;
+  margin-left: 12px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+.report-write .muted {
+  font: 400 14px/1 var(--font-text);
+}
+
+.objection-said {
+  display: block;
+  font: 400 18px/1.4 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--text);
+}

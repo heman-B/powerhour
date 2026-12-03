@@ -1,0 +1,15 @@
+.tools/
+node_modules/
+dist/
+data/
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+*.wav
+*.mp3
+brag-output/
+*.csv
+!src/**/fixtures/*.csv

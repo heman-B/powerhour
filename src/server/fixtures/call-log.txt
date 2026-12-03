@@ -1,0 +1,5 @@
+Row: 0 number=+493023125678, date=1764320400000, duration=0, type=2, subscription_id=3
+Row: 1 number=+491713920001, date=1764320000000, duration=61, type=2, subscription_id=2
+Row: 2 number=+494066969400, date=1764321000000, duration=34, type=2, subscription_id=3
+Row: 3 number=+496990009011, date=1764319000000, duration=0, type=3, subscription_id=3
+Row: 4 number=, date=1764318000000, duration=5, type=1, subscription_id=NULL

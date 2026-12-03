@@ -1,0 +1,19 @@
+last known state:
+  Phone Id=0
+    mCallState=0
+    mRingingCallState=0
+    mForegroundCallState=0
+    mBackgroundCallState=0
+    mCallDisconnectCause=0
+    mCallIncomingNumber=
+    mServiceState={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=-1}
+    mCallPreciseDisconnectCause=65535
+  Phone Id=1
+    mCallState=2
+    mRingingCallState=0
+    mForegroundCallState=3
+    mBackgroundCallState=0
+    mCallDisconnectCause=0
+    mCallIncomingNumber=
+    mServiceState={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=-1}
+    mCallPreciseDisconnectCause=65535

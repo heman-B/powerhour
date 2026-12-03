@@ -1,0 +1,18 @@
+Profile: A2dpService
+  mActiveDevice: XX:XX:XX:XX:00:01
+
+Profile: HapClientService
+
+Profile: HeadsetService
+  mMaxHeadsetConnections: 3
+  DefaultMaxHeadsetConnections: 3
+  mActiveDevice: XX:XX:XX:XX:00:02
+  isInbandRingingEnabled: true
+  isInbandRingingSupported: true
+  mInbandRingingRuntimeDisable: false
+  mIsSupportVcHandling: true
+  mAudioRouteAllowed: true
+  mVoiceRecognitionStarted: false
+
+Profile: HearingAidService
+  mActiveDevice: null
