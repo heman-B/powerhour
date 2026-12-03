@@ -5,7 +5,7 @@
 <h3 align="center">Open it, and it dials for one focused hour.</h3>
 
 <p align="center">
-  A local app for founders who cold-call. It works through a German B2B call list on your own Android phone,<br>
+  A local app for founders who cold-call. It works through a B2B call list on your own Android phone,<br>
   records your side, and coaches you before and after every hour.<br>
   <sub>Built by <a href="https://github.com/heman-B"><b>Heman Bonjaq</b></a> · A product by <a href="https://satzsystems.com"><b>SATZ Systems</b></a></sub>
 </p>
